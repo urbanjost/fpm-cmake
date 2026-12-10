@@ -1,0 +1,12 @@
+name = "fpm-cmake"
+version = "0.1.0"
+license = "MIT"
+description = "Generate a CMakeLists.txt from an fpm project"
+
+[[executable]]
+name = "fpm-cmake"
+source-dir = "app"
+main = "main.f90"
+
+[dependencies]
+fpm = { git = "https://github.com/fortran-lang/fpm.git" }
