@@ -108,3 +108,6 @@ bash scripts/cases.sh
 
 MIT
 
+### *Acknowledgments
+          o John S. Urban
+          o *Google Gemini* 

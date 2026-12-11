@@ -5,7 +5,7 @@ program fpm_cmake_cli
    use fpm_manifest, only: get_package_data, package_config_t
    use fpm_error, only: error_t
    use fpm_strings, only: string_t, split, lower
-   use fpm_cmake_writer, only: write_cmake_lists
+   use fpm_cmake, only: write_cmake_lists
    use M_CLI2, only: set_args, sget, lget
    implicit none
 
