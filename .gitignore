@@ -5,3 +5,7 @@ Archive/
 src/source
 docs/doxygen_out
 docs/fpm-ford
+cases/*/build/
+cases/*/build-cmake/
+cases/*/CMakeLists.txt
+cases/*/*.out

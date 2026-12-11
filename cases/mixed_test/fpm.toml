@@ -1,0 +1,4 @@
+    name = "mixed_test"
+    version = "0.1.0"
+    [build]
+    link = ["stdc++"] # Optional if C++ stdlib symbols are used

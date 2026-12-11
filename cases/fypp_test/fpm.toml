@@ -1,0 +1,8 @@
+name = "fypp_test"
+version = "0.1.0"
+
+[preprocess.fypp]
+    macros = ["SCALE=10"]
+
+[preprocess.cpp]
+    macros = ["ENABLE_MSG"]

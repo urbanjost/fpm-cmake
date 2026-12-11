@@ -1,0 +1,9 @@
+#:include "defs.fypp"
+module calc
+    implicit none
+contains
+    integer function compute(x)
+        integer, intent(in) :: x
+        compute = @{mult(x)}@
+    end function compute
+end module calc

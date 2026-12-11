@@ -1,0 +1,5 @@
+    name = "c_include_test"
+    version = "0.1.0"
+
+    [library]
+    include-dir = ["c_inc"]

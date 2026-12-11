@@ -1,0 +1,4 @@
+    name = "omp_test"
+    version = "0.1.0"
+    [dependencies]
+    openmp = "*"

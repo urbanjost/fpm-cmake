@@ -1,0 +1,93 @@
+|<svg xmlns="http://w3.org" viewBox="0 0 288 288" width="288" height="288">
+  <defs>
+    <!-- Subtle dark Tektronix/plotter slate background -->
+    <rect id="bg-shape" x="8" y="8" width="272" height="272" rx="44" ry="44"/>
+    <clipPath id="badge-clip">
+      <use href="#bg-shape"/>
+    </clipPath>
+  </defs>
+
+  <!-- Rounded Square Badge Base -->
+  <use href="#bg-shape" fill="#131722" stroke="#734F96" stroke-width="5"/>
+
+  <!-- Subtle Vector Plotter Grid (drawtran style) -->
+  <g clip-path="url(#badge-clip)" stroke="#232B3E" stroke-width="1">
+    <line x1="8" y1="72"  x2="280" y2="72"/>
+    <line x1="8" y1="144" x2="280" y2="144"/>
+    <line x1="8" y1="216" x2="280" y2="216"/>
+    <line x1="72"  y1="8" x2="72"  y2="280"/>
+    <line x1="144" y1="8" x2="144" y2="280"/>
+    <line x1="216" y1="8" x2="216" y2="280"/>
+  </g>
+
+  <!-- Background CMake-inspired Tri-Color Build Triangle -->
+  <g transform="translate(144, 150)">
+    <!-- Blue facet (left) -->
+    <polygon points="0,-84 -78,62 -6,34" fill="#1E65B8" fill-opacity="0.28" stroke="#3B82F6" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Red facet (right) -->
+    <polygon points="0,-84 78,62 6,34" fill="#C83232" fill-opacity="0.28" stroke="#EF4444" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Green facet (bottom) -->
+    <polygon points="-78,62 78,62 0,30" fill="#2E9E44" fill-opacity="0.32" stroke="#22C55E" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Drawtran-style Vector Line-Art Gentleman (Bowler Hat, Mustache, Cane, Tailcoat) -->
+  <g stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Bowler Hat -->
+    <path d="M 114,68 C 114,42 154,42 154,68" fill="#734F96" fill-opacity="0.45"/>
+    <path d="M 103,69 Q 134,74 165,69" stroke-width="3.5"/>
+    <line x1="115" y1="63" x2="153" y2="63" stroke="#E0E7FF" stroke-width="1.8"/>
+
+    <!-- Head & Facial Features -->
+    <ellipse cx="134" cy="87" rx="15" ry="18" fill="#131722"/>
+    <!-- Eyes & Eyebrows -->
+    <path d="M 124,80 Q 128,77 131,80" stroke-width="2"/>
+    <path d="M 137,80 Q 141,77 144,80" stroke-width="2"/>
+    <circle cx="128" cy="84" r="1.5" fill="#38BDF8"/>
+    <circle cx="140" cy="84" r="1.5" fill="#38BDF8"/>
+    <!-- Iconic Toothbrush Mustache -->
+    <rect x="130" y="92" width="8" height="4.5" rx="1" fill="#E0E7FF" stroke="#E0E7FF" stroke-width="1"/>
+    <!-- Smile -->
+    <path d="M 127,99 Q 134,104 141,99" stroke-width="2"/>
+
+    <!-- Collar & Bowtie -->
+    <polyline points="124,106 134,114 144,106" stroke="#E0E7FF" stroke-width="2.2"/>
+    <polygon points="128,112 134,115 128,118" fill="#734F96" stroke="#E0E7FF" stroke-width="1.5"/>
+    <polygon points="140,112 134,115 140,118" fill="#734F96" stroke="#E0E7FF" stroke-width="1.5"/>
+
+    <!-- Tailcoat / Jacket -->
+    <path d="M 114,112 L 154,112 L 160,164 L 142,164 L 134,142 L 126,164 L 108,164 Z" fill="#734F96" fill-opacity="0.35"/>
+    <!-- Jacket Lapels & Buttons -->
+    <line x1="134" y1="115" x2="134" y2="142"/>
+    <circle cx="134" cy="124" r="1.5" fill="#E0E7FF"/>
+    <circle cx="134" cy="133" r="1.5" fill="#E0E7FF"/>
+
+    <!-- Left Arm Holding Bamboo Cane -->
+    <path d="M 154,114 L 172,134 L 164,146"/>
+    <!-- Bamboo Cane -->
+    <line x1="164" y1="143" x2="188" y2="226" stroke="#FBBF24" stroke-width="3"/>
+    <path d="M 159,145 C 157,138 166,136 168,143" stroke="#FBBF24" stroke-width="3"/>
+
+    <!-- Right Arm Holding Fortran "F" Build Block -->
+    <path d="M 114,114 L 94,132 L 104,146"/>
+
+    <!-- Baggy Trousers & Splayed Shoes -->
+    <path d="M 116,164 L 112,212 L 128,212 L 134,174 L 140,212 L 156,212 L 152,164" fill="#1E293B" fill-opacity="0.6"/>
+    <!-- Classic Splayed Shoes -->
+    <path d="M 124,212 L 100,218 C 94,220 95,226 102,226 L 128,224 Z" fill="#734F96" stroke="#E0E7FF" stroke-width="2"/>
+    <path d="M 144,212 L 168,218 C 174,220 173,226 166,226 L 140,224 Z" fill="#734F96" stroke="#E0E7FF" stroke-width="2"/>
+  </g>
+
+  <!-- Fortran 'F' Emblem Block Held on Left -->
+  <g transform="translate(68, 126)">
+    <rect x="0" y="0" width="38" height="38" rx="7" fill="#734F96" stroke="#E0E7FF" stroke-width="2.2"/>
+    <!-- Crisp geometric Fortran F -->
+    <path d="M 12,9 L 27,9 L 27,14 L 17,14 L 17,18 L 25,18 L 25,23 L 17,23 L 17,30 L 12,30 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Small Geometric Cube (fpm Package) at Bottom Left -->
+  <g transform="translate(64, 198)" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round">
+    <polygon points="16,0 32,9 16,18 0,9" fill="#734F96" fill-opacity="0.7"/>
+    <polygon points="0,9 16,18 16,34 0,25" fill="#4C1D95" fill-opacity="0.8"/>
+    <polygon points="32,9 16,18 16,34 32,25" fill="#6D28D9" fill-opacity="0.8"/>
+  </g>
+</svg>

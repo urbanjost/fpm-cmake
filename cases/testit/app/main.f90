@@ -1,5 +1,5 @@
 program main
-  use fpm_cmake, only: say_hello
+  use testit, only: say_hello
   implicit none
 
   call say_hello()
