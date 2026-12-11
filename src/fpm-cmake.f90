@@ -40,6 +40,7 @@ contains
       if (has_c)   write(unit, '(a)', advance="no") " C"
       if (has_cxx) write(unit, '(a)', advance="no") " CXX"
       write(unit, '(a)') ")"
+      write(unit, '(a)') "include(GNUInstallDirs)"
       write(unit, '(a)') ""
 
       ! --- 2. Global Compile & Link Flags from fpm (includes -fopenmp, -O3, -cpp, etc.) ---
@@ -285,6 +286,11 @@ contains
          write(unit, '(a)') "target_link_libraries(" // lib_tgt // " PUBLIC " // &
             trim(ext_libs(j)) // ")"
       end do
+      
+      ! --- Install Rules for Library & Fortran Module Files ---
+      write(unit, '(a)') "install(TARGETS " // lib_tgt // " ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})"
+      write(unit, '(a)') "install(DIRECTORY ""${CMAKE_BINARY_DIR}/mod/" // raw_name // "/"" " // &
+         "DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})"
       write(unit, '(a)') ""
    end subroutine write_package_library
 
@@ -293,27 +299,35 @@ contains
       type(build_target_ptr), intent(in) :: targets(:)
       character(len=*), intent(in)       :: built_libs(:)
       logical, intent(in)                :: has_cxx
+
       integer                            :: i, j
       character(:), allocatable          :: exe_name, cmake_path
       character(:), allocatable          :: dep_pkgs(:), ext_libs(:), exe_srcs(:)
-      logical                            :: has_tests, is_test
+      logical                            :: has_tests, is_test, is_app
+
       has_tests = .false.
+
       do i = 1, size(targets)
          if (.not. associated(targets(i)%ptr)) cycle
          if (targets(i)%ptr%target_type /= FPM_TARGET_EXECUTABLE) cycle
+
          exe_name = sanitize_name(get_stem(targets(i)%ptr%output_name))
-         call collect_exe_sources(targets(i)%ptr, exe_srcs, is_test)
+         call collect_exe_sources(targets(i)%ptr, exe_srcs, is_test, is_app)
+
          if (size(exe_srcs) == 0) cycle
+
          write(unit, '(a)') "add_executable(" // exe_name
          do j = 1, size(exe_srcs)
             cmake_path = to_cmake_path(trim(exe_srcs(j)))
-            write(unit, '(a)') " ""${CMAKE_CURRENT_SOURCE_DIR}/" // cmake_path // """"
+            write(unit, '(a)') "  ""${CMAKE_CURRENT_SOURCE_DIR}/" // cmake_path // """"
          end do
          write(unit, '(a)') ")"
+
          if (has_cxx) then
             write(unit, '(a)') "set_property(TARGET " // exe_name // " PROPERTY LINKER_LANGUAGE Fortran)"
          end if
-! Link only fpm libraries that actually exist in built_libs
+
+         ! Link only fpm libraries that actually exist in built_libs
          call get_target_direct_deps(targets(i)%ptr, dep_pkgs, ext_libs)
          if (in_list(built_libs, targets(i)%ptr%package_name)) then
             call push_unique(dep_pkgs, targets(i)%ptr%package_name)
@@ -327,7 +341,13 @@ contains
          do j = 1, size(ext_libs)
             write(unit, '(a)') "target_link_libraries(" // exe_name // " PRIVATE " // trim(ext_libs(j)) // ")"
          end do
-! Register tests with CTest
+
+         ! Install app executables into bin/ (skip tests and examples)
+         if (is_app) then
+            write(unit, '(a)') "install(TARGETS " // exe_name // " RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})"
+         end if
+
+         ! Register tests with CTest
          if (is_test) then
             if (.not. has_tests) then
                write(unit, '(a)') "enable_testing()"
@@ -335,6 +355,7 @@ contains
             end if
             write(unit, '(a)') "add_test(NAME " // exe_name // " COMMAND " // exe_name // ")"
          end if
+
          write(unit, '(a)') ""
       end do
    end subroutine write_executables_and_tests
@@ -366,17 +387,22 @@ contains
       close(u)
    end function has_fortran_program_unit
 
-   subroutine collect_exe_sources(tgt, exe_srcs, is_test)
+   subroutine collect_exe_sources(tgt, exe_srcs, is_test, is_app)
       type(build_target_t), intent(in)       :: tgt
       character(:), allocatable, intent(out) :: exe_srcs(:)
-      logical, intent(out)                   :: is_test
+      logical, intent(out)                   :: is_test, is_app
       integer                                :: j, sc
+
       allocate(character(len=512) :: exe_srcs(0))
       is_test = .false.
+      is_app  = .false.
+
       if (allocated(tgt%source)) then
          call push_unique_str(exe_srcs, tgt%source%file_name)
          if (tgt%source%unit_scope == FPM_SCOPE_TEST) is_test = .true.
+         if (tgt%source%unit_scope == FPM_SCOPE_APP)  is_app  = .true.
       end if
+
       if (allocated(tgt%dependencies)) then
          do j = 1, size(tgt%dependencies)
             if (.not. associated(tgt%dependencies(j)%ptr)) cycle
@@ -385,6 +411,7 @@ contains
             if (sc == FPM_SCOPE_APP .or. sc == FPM_SCOPE_TEST .or. sc == FPM_SCOPE_EXAMPLE) then
                call push_unique_str(exe_srcs, tgt%dependencies(j)%ptr%source%file_name)
                if (sc == FPM_SCOPE_TEST) is_test = .true.
+               if (sc == FPM_SCOPE_APP)  is_app  = .true.
             end if
          end do
       end if

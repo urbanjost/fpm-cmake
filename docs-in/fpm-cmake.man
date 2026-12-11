@@ -1,0 +1,101 @@
+NAME
+  fpm-cmake - generate a CMakeLists.txt from an fpm project
+
+SYNOPSIS
+  fpm cmake [OPTIONS]
+
+DESCRIPTION
+  fpm-cmake is a plugin for the Fortran Package Manager (fpm) that reads
+  fpm.toml in the current directory, resolves transitive dependencies,
+  mixed Fortran/C/C++ source files, include directories, compiler profiles,
+  and fypp preprocessing rules, and writes a standalone CMakeLists.txt.
+
+  Once CMakeLists.txt is generated, the project can be configured, built,
+  and tested using standard CMake and CTest workflows without requiring fpm
+  on downstream build machines.
+
+OPTIONS
+  -o, --output FILE
+      Write the generated CMake configuration to FILE instead of the
+      default CMakeLists.txt.
+
+  -C, --compiler NAME
+      Specify the Fortran compiler executable name. Defaults to the FPM_FC
+      or FC environment variable if set, otherwise gfortran.
+
+  --c-compiler NAME
+      Specify the C compiler executable name for mixed Fortran/C projects.
+      Defaults to FPM_CC, CC, or CMake auto-detection.
+
+  --cxx-compiler NAME
+      Specify the C++ compiler executable name for mixed Fortran/C++
+      projects. Defaults to FPM_CXX, CXX, or CMake auto-detection.
+
+  -p, --profile NAME
+      Select the fpm build profile (such as debug or release). Defaults to
+      debug.
+
+  --features LIST
+      Comma-separated list of fpm manifest features to enable when
+      resolving dependencies and compiler flags.
+
+  --flag FLAGS
+      Append additional Fortran compiler flags to CMAKE_Fortran_FLAGS.
+
+  --cflag FLAGS
+      Append additional C compiler flags to CMAKE_C_FLAGS.
+
+  --cxxflag FLAGS
+      Append additional C++ compiler flags to CMAKE_CXX_FLAGS.
+
+  --ldflag FLAGS
+      Append additional linker flags via add_link_options().
+
+  -v, --verbose
+      Enable verbose diagnostic output during model construction.
+
+  --help
+      Display usage summary and exit.
+
+  --version
+      Display program version information and exit.
+
+ENVIRONMENT
+  FPM_FC, FC
+      Default Fortran compiler used when --compiler is not specified.
+
+  FPM_CC, CC
+      Default C compiler used when --c-compiler is not specified.
+
+  FPM_CXX, CXX
+      Default C++ compiler used when --cxx-compiler is not specified.
+
+FILES
+  fpm.toml
+      Input package manifest read from the current working directory.
+
+  CMakeLists.txt
+      Default output file written to the current working directory.
+
+EXAMPLES
+  Generate CMakeLists.txt with default debug settings and build with CMake:
+
+      fpm cmake
+      cmake -B build-cmake
+      cmake --build build-cmake -j
+      ctest --test-dir build-cmake --output-on-failure
+
+  Generate a release build file with a custom filename and compiler:
+
+      fpm cmake --profile release --compiler ifx -o CMakeLists.txt
+
+EXIT STATUS
+  0
+      CMakeLists.txt was generated successfully.
+
+  non-zero
+      An invalid option, missing manifest, or dependency resolution error
+      occurred.
+
+SEE ALSO
+  fpm(1), cmake(1), ctest(1), fypp(1)

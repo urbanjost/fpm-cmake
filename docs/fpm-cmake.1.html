@@ -1,0 +1,297 @@
+<!-- Creator     : groff version 1.24.1 -->
+<!-- CreationDate: Fri Dec 11 12:33:46 2026 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+</style>
+<title>fpm-cmake</title>
+
+</head>
+<body>
+
+<h1 align="center">fpm-cmake</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#Once CMakeLists.txt is generated, the project can be configured, built,">Once CMakeLists.txt is generated, the project can be configured, built,</a><br>
+<a href="#OPTIONS">OPTIONS</a><br>
+<a href="#-C, --compiler NAME">-C, --compiler NAME</a><br>
+<a href="#--c-compiler NAME">--c-compiler NAME</a><br>
+<a href="#--cxx-compiler NAME">--cxx-compiler NAME</a><br>
+<a href="#-p, --profile NAME">-p, --profile NAME</a><br>
+<a href="#--features LIST">--features LIST</a><br>
+<a href="#--flag FLAGS">--flag FLAGS</a><br>
+<a href="#--cflag FLAGS">--cflag FLAGS</a><br>
+<a href="#--cxxflag FLAGS">--cxxflag FLAGS</a><br>
+<a href="#--ldflag FLAGS">--ldflag FLAGS</a><br>
+<a href="#-v, --verbose">-v, --verbose</a><br>
+<a href="#--help">--help</a><br>
+<a href="#--version">--version</a><br>
+<a href="#ENVIRONMENT">ENVIRONMENT</a><br>
+<a href="#FPM_CC, CC">FPM_CC, CC</a><br>
+<a href="#FPM_CXX, CXX">FPM_CXX, CXX</a><br>
+<a href="#FILES">FILES</a><br>
+<a href="#CMakeLists.txt">CMakeLists.txt</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#fpm cmake">fpm cmake</a><br>
+<a href="#Generate a release build file with a custom filename and compiler:">Generate a release build file with a custom filename and compiler:</a><br>
+<a href="#fpm cmake --profile release --compiler ifx -o CMakeLists.txt">fpm cmake --profile release --compiler ifx -o CMakeLists.txt</a><br>
+<a href="#EXIT STATUS">EXIT STATUS</a><br>
+<a href="#non-zero">non-zero</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">fpm-cmake -
+generate a CMakeLists.txt from an fpm project</p>
+
+<h3>SYNOPSIS
+<a name="SYNOPSIS"></a>
+</h3>
+
+
+<p style="margin-top: 1em">fpm cmake [OPTIONS]</p>
+
+<h3>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h3>
+
+
+<p style="margin-top: 1em">fpm-cmake is a plugin for the
+Fortran Package Manager (fpm) that reads fpm.toml in the
+current directory, resolves transitive dependencies, mixed
+Fortran/C/C++ source files, include directories, compiler
+profiles, and fypp preprocessing rules, and writes a
+standalone CMakeLists.txt.</p>
+
+<h3>Once CMakeLists.txt is generated, the project can be configured, built,
+<a name="Once CMakeLists.txt is generated, the project can be configured, built,"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">and tested using
+standard CMake and CTest workflows without requiring fpm on
+downstream build machines.</p>
+
+<h3>OPTIONS
+<a name="OPTIONS"></a>
+</h3>
+
+
+<p style="margin-top: 1em"><b>-o</b>, <b>--output</b> FILE
+Write the generated CMake configuration to FILE instead of
+the default CMakeLists.txt.</p>
+
+<h3>-C, --compiler NAME
+<a name="-C, --compiler NAME"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Specify the
+Fortran compiler executable name. Defaults to the FPM_FC or
+FC environment variable if set, otherwise gfortran.</p>
+
+<h3>--c-compiler NAME
+<a name="--c-compiler NAME"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Specify the C
+compiler executable name for mixed Fortran/C projects.
+Defaults to FPM_CC, CC, or CMake auto-detection.</p>
+
+<h3>--cxx-compiler NAME
+<a name="--cxx-compiler NAME"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Specify the C++
+compiler executable name for mixed Fortran/C++ projects.
+Defaults to FPM_CXX, CXX, or CMake auto-detection.</p>
+
+<h3>-p, --profile NAME
+<a name="-p, --profile NAME"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Select the fpm
+build profile (such as debug or release). Defaults to
+debug.</p>
+
+<h3>--features LIST
+<a name="--features LIST"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Comma-separated
+list of fpm manifest features to enable when resolving
+dependencies and compiler flags.</p>
+
+<h3>--flag FLAGS
+<a name="--flag FLAGS"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Append
+additional Fortran compiler flags to
+CMAKE_Fortran_FLAGS.</p>
+
+<h3>--cflag FLAGS
+<a name="--cflag FLAGS"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Append
+additional C compiler flags to CMAKE_C_FLAGS.</p>
+
+<h3>--cxxflag FLAGS
+<a name="--cxxflag FLAGS"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Append
+additional C++ compiler flags to CMAKE_CXX_FLAGS.</p>
+
+<h3>--ldflag FLAGS
+<a name="--ldflag FLAGS"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Append
+additional linker flags via <b>add_link_options</b>().</p>
+
+<h3>-v, --verbose
+<a name="-v, --verbose"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Enable verbose
+diagnostic output during model construction.</p>
+
+<h3>--help
+<a name="--help"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Display usage
+summary and exit.</p>
+
+<h3>--version
+<a name="--version"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Display program
+version information and exit.</p>
+
+<h3>ENVIRONMENT
+<a name="ENVIRONMENT"></a>
+</h3>
+
+
+<p style="margin-top: 1em">FPM_FC, FC Default Fortran
+compiler used when <b>--compiler</b> is not specified.</p>
+
+<h3>FPM_CC, CC
+<a name="FPM_CC, CC"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Default C
+compiler used when <b>--c-compiler</b> is not specified.</p>
+
+<h3>FPM_CXX, CXX
+<a name="FPM_CXX, CXX"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Default C++
+compiler used when <b>--cxx-compiler</b> is not
+specified.</p>
+
+<h3>FILES
+<a name="FILES"></a>
+</h3>
+
+
+<p style="margin-top: 1em">fpm.toml Input package manifest
+read from the current working directory.</p>
+
+<h3>CMakeLists.txt
+<a name="CMakeLists.txt"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">Default output
+file written to the current working directory.</p>
+
+<h3>EXAMPLES
+<a name="EXAMPLES"></a>
+</h3>
+
+
+<p style="margin-top: 1em">Generate CMakeLists.txt with
+default debug settings and build with CMake:</p>
+
+<h3>fpm cmake
+<a name="fpm cmake"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">cmake <b>-B</b>
+build-cmake cmake <b>--build</b> build-cmake <b>-j</b> ctest
+<b>--test-dir</b> build-cmake <b>--output-on-failure</b></p>
+
+<h3>Generate a release build file with a custom filename and compiler:
+<a name="Generate a release build file with a custom filename and compiler:"></a>
+</h3>
+
+
+<h3>fpm cmake --profile release --compiler ifx -o CMakeLists.txt
+<a name="fpm cmake --profile release --compiler ifx -o CMakeLists.txt"></a>
+</h3>
+
+
+<h3>EXIT STATUS
+<a name="EXIT STATUS"></a>
+</h3>
+
+
+<p style="margin-top: 1em">0 CMakeLists.txt was generated
+successfully.</p>
+
+<h3>non-zero
+<a name="non-zero"></a>
+</h3>
+
+
+<p style="margin-left:6%; margin-top: 1em">An invalid
+option, missing manifest, or dependency resolution error
+occurred.</p>
+
+<h3>SEE ALSO
+<a name="SEE ALSO"></a>
+</h3>
+
+
+<p style="margin-top: 1em"><b>fpm</b>(1), <b>cmake</b>(1),
+<b>ctest</b>(1), <b>fypp</b>(1)</p>
+<hr>
+</body>
+</html>

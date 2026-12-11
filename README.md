@@ -2,7 +2,7 @@
 ![fortran fpm cmake](./docs/images/fpm-cmake.png)
 -->
 
-<img href="docs/images/fpm-cmake.png" width=210 >
+<img src="docs/images/fpm-cmake.png" alt="fpm-cmake" width="230">
 
 # fpm-cmake
 
