@@ -41,7 +41,7 @@ native CMake targets.
 
 Build and install `fpm-cmake` directly with `fpm` (make sure
 `~/.local/bin` is on your shell `PATH` if using the default install
-directies):
+directories):
 
 ```bash
 git clone https://github.com/urbanjost/fpm-cmake.git
@@ -87,8 +87,8 @@ ctest --test-dir build-cmake --output-on-failure
 | `--cxxflag FLAGS` | Extra C++ compiler flags | None |
 | `--ldflag FLAGS` | Extra linker flags | None |
 | `-v, --verbose` | Print verbose diagnostic output | Off |
-| `--help` | Display help text and exit | — |
-| `--version` | Display version information and exit | — |
+| `--help` | Display help text and exit | Off |
+| `--version` | Display version information and exit | Off |
 
 ## Running the Validation Suite
 
@@ -110,4 +110,4 @@ MIT
 
 ### *Acknowledgments
           o John S. Urban
-          o *Google Gemini* 
+          o **Google Gemini** 

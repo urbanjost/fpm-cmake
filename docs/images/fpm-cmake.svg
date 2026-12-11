@@ -1,4 +1,4 @@
-<svg xmlns="http://w3.org" viewBox="0 0 288 288" width="288" height="288">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288" width="288" height="288">
   <defs>
     <!-- Subtle dark Tektronix/plotter slate background -->
     <rect id="bg-shape" x="8" y="8" width="272" height="272" rx="44" ry="44"/>

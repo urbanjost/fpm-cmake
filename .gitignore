@@ -9,3 +9,4 @@ cases/*/build/
 cases/*/build-cmake/
 cases/*/CMakeLists.txt
 cases/*/*.out
+    ._*
