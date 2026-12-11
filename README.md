@@ -111,3 +111,30 @@ MIT
 ### *Acknowledgments
           o John S. Urban
           o **Google Gemini** 
+
+---
+## FAQS
+
+## how to pass parameters to the compiler when using cmake
+
+You can pass parameters (compiler flags) in CMake either directly from
+the *command line* or inside your *CMakeLists.txt* file.
+
+### From the Command Line (Temporary / Build-Specific)
+
+Pass flags when configuring your project using the *CMAKE_Fortran_FLAGS*
+variable. This approach is ideal for one-off builds without modifying
+your project files. 
+```bash
+    cmake -B build -DCMAKE_Fortran_COMPILER=gfortran -DCMAKE_Fortran_FLAGS="-O2 -Wall -fcheck=all"
+```
+
+You can also target specific build types like `Debug` or `Release`: 
+```bash
+    cmake -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_Fortran_FLAGS_DEBUG="-g -fbounds-check"
+```
+Using the CMake file you can provide nuanced options that apply only to
+specific targets. See
+the CMake documentation for details.
+
+
