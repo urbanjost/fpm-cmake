@@ -1,4 +1,9 @@
+<!--
 ![fortran fpm cmake](./docs/images/fpm-cmake.png)
+-->
+
+<img href="docs/images/fpm-cmake.png" width=210 >
+
 # fpm-cmake
 
 An [fpm](https://fortran-lang.org) plugin that generates a standalone
@@ -102,3 +107,4 @@ bash scripts/cases.sh
 ## License
 
 MIT
+
