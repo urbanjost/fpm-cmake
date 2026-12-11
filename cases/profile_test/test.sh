@@ -8,4 +8,4 @@ grep -F -- "-O3" CustomCMake.txt
 mv CustomCMake.txt CMakeLists.txt
 cmake -B build-cmake
 cmake --build build-cmake -j"$(nproc 2>/dev/null || echo 2)"
-./build-cmake/profile_test.exe | grep -F "release build ok"
+./build-cmake/profile_test | grep -F "release build ok"

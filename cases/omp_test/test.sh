@@ -6,4 +6,4 @@ rm -rf build build-cmake CMakeLists.txt
 fpm cmake
 cmake -B build-cmake
 cmake --build build-cmake -j"$(nproc 2>/dev/null || echo 2)"
-./build-cmake/omp_test.exe | grep -F "Max threads:"
+./build-cmake/omp_test | grep -F "Max threads:"

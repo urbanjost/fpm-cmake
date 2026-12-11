@@ -7,7 +7,7 @@ rm -rf build build-cmake CMakeLists.txt
 fpm cmake
 cmake -B build-cmake
 cmake --build build-cmake -j"$(nproc 2>/dev/null || echo 2)"
-./build-cmake/fypp_test.exe | grep -F "compute(4) = 40"
+./build-cmake/fypp_test | grep -F "compute(4) = 40"
 ################################################################################
 exit
 ################################################################################
