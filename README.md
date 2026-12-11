@@ -1,4 +1,4 @@
-![fortran fpm cmake](./docs/images/fpm-cmake.svg)
+![fortran fpm cmake](./docs/images/fpm-cmake.png)
 # fpm-cmake
 
 An [fpm](https://fortran-lang.org) plugin that generates a standalone
